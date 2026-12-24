@@ -1,0 +1,16 @@
+{
+  "name": "voxel-agent-office",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Watch your Claude Code agents work in a voxel office",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server/index.js", "test": "node --test",
+    "phone": "node server/phone.js on",
+    "phone:off": "node server/phone.js off",
+    "vscode": "node vscode/install.mjs",
+    "opencode": "node server/opencode-setup.js on",
+    "opencode:off": "node server/opencode-setup.js off",
+    "hooks:install": "node server/hooks.js install",
+    "hooks:remove": "node server/hooks.js remove" }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Agent office mockups</title>
+<meta name="claude:search" content="Interactive 3D mockup of an office where coding agents and their subagents walk, type, read and ask for permission as animated characters. Switch between a blocky voxel road-crossing style and a cutaway dollhouse life-sim style, select agents, approve requests and send in subagents. A 3D take on the pixel art agent office.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{--ink:#20303a;--card:#fff;--hi:#ff5a3c;--soft:#e9f1ee;--r:10px;--sh:0 5px 0 rgba(20,50,40,.28);background:#8fd14f;color:var(--ink);font:500 16px/1.4 "Baloo 2",system-ui,sans-serif}
+body.house{--ink:#2b2438;--hi:#0f8b7d;--soft:#f1ebf3;--r:18px;--sh:0 10px 30px rgba(40,20,50,.22);background:#bfe3ee;font:400 16px/1.45 Figtree,system-ui,sans-serif}
+#stage,#stage canvas,#tags{position:absolute;inset:0;width:100%;height:100%}
+#stage canvas{touch-action:none;cursor:grab;display:block}
+#tags{pointer-events:none;overflow:hidden}
+#tags>*{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}
+.name{font-size:13px;font-weight:700;color:#fff;background:rgba(25,30,45,.72);padding:1px 8px;border-radius:99px}
+.place{font-size:14px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.82);padding:2px 10px;border-radius:var(--r)}
+.say{background:#fff;color:#20242e;font-size:14px;font-weight:600;padding:6px 11px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.say::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}
+.say{z-index:2}.ask{z-index:3;background:#ffd23e}.ask::after{border-top-color:#ffd23e}
+header,#roster,#info,#tools{position:absolute;z-index:2}
+header{left:16px;right:16px;top:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;pointer-events:none}
+header>*{pointer-events:auto}
+h1{font-size:clamp(22px,3vw,34px);line-height:1.05;margin:0;font-weight:800;color:var(--ink)}
+.night h1{color:#fff}
+.seg,#info,#roster,#tools{background:var(--card);border-radius:var(--r);box-shadow:var(--sh)}
+.seg{display:flex;padding:4px}
+button{font:inherit;font-weight:700;color:inherit;border:0;background:none;min-height:44px;padding:0 14px;border-radius:calc(var(--r) - 3px);cursor:pointer}
+button:hover{background:var(--soft)}button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+#roster{left:16px;top:84px;width:222px;padding:6px}
+#roster button{display:grid;grid-template-columns:14px minmax(0,1fr);gap:0 9px;width:100%;text-align:left;padding:5px 9px;align-items:center;line-height:1.25}
+#roster button.sub{padding-left:26px}
+#roster i{width:12px;height:12px;border-radius:4px}
+#roster small{grid-column:2;font-size:13px;font-weight:500;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#info{right:16px;bottom:16px;width:300px;padding:14px 16px}
+#info h2{margin:0;font-size:22px;line-height:1.1}#info p{margin:3px 0 10px}
+#info ul{list-style:none;margin:10px 0 0;padding:8px 0 0;border-top:2px solid var(--soft);font-size:14px}
+#info li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{display:grid;grid-template-columns:72px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:14px}
+.bar b{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.bar b i{display:block;height:100%;background:var(--hi)}
+.act{display:flex;gap:8px;margin-top:10px}.act button{flex:1;background:var(--soft)}.act .go{background:var(--hi);color:#fff}
+body:not(.house) .act .go{background:#c93418}
+#tools{left:16px;bottom:16px;display:flex;padding:4px}
+#note{position:absolute;left:18px;bottom:72px;font-size:13px;margin:0;padding:1px 8px;border-radius:8px;background:rgba(255,255,255,.8);color:#20303a}
+@media(max-width:820px){
+header{flex-wrap:wrap;gap:8px}h1{font-size:22px}
+#roster{left:16px;right:16px;width:auto;top:112px;display:flex;overflow-x:auto}#roster button,#roster button.sub{flex:none;width:158px;padding:5px 9px}
+#info{left:16px;right:16px;width:auto;bottom:74px;padding:10px 14px}#info ul{display:none}
+#tools{right:16px;justify-content:space-between}#tools button{padding:0 9px}#note{display:none}}
+</style></head><body>
+<div id="stage"></div><div id="tags"></div>
+<header><h1>Agent office</h1><div class="seg" role="group" aria-label="Visual style"><button id="sVoxel" aria-pressed="true">Voxel crossing</button><button id="sHouse" aria-pressed="false">Dollhouse</button></div></header>
+<nav id="roster" aria-label="Agents"></nav>
+<section id="info" aria-label="Selected agent"></section>
+<p id="note">Simulated sessions. Drag to turn, scroll to zoom.</p>
+<div id="tools"><button id="bPlay">Pause</button><button id="bNight" aria-pressed="false">Night</button><button id="bFollow" aria-pressed="false">Follow</button><button id="bReset">Reset view</button></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="world.js"></script>
+<script src="app.js"></script>
+</body></html>

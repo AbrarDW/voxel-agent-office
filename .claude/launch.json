@@ -1,0 +1,3 @@
+{"version":"0.0.1","configurations":[
+{"name":"office","runtimeExecutable":"node","runtimeArgs":["server/index.js"],"port":4180},
+{"name":"mockups","runtimeExecutable":"python","runtimeArgs":["-m","http.server","4173","--directory","mockups"],"port":4173}]}

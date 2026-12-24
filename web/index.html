@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Agent office</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="stage"></div><div id="tags" aria-hidden="true"></div>
+<header><h1>Agent office</h1><p id="count" role="status"></p><p id="msg" role="status"></p></header>
+<nav id="roster" aria-label="Agents" hidden></nav>
+<section id="info" aria-label="Selected agent" hidden><div id="about"></div><div id="ask" hidden></div><div id="talk" hidden></div><div id="recent"></div><div class="act"><button id="bLook">Change look</button><button id="bTerm" hidden>Open terminal</button></div></section>
+<section id="empty" hidden><h2>The office is empty</h2><p>Start or open a Claude Code session on this computer and it will walk in.</p><a href="/?demo">Try the demo</a></section>
+<p id="note">Drag to turn, scroll to zoom</p>
+<section id="editor" class="side" aria-label="Edit office" hidden></section>
+<section id="creator" class="side" aria-label="Change look" hidden></section>
+<section id="history" class="side" aria-label="History" hidden></section>
+<section id="starter" class="side" aria-label="New agent" hidden></section>
+<section id="replay" aria-label="Timeline" hidden></section>
+<section id="settings" aria-label="Settings" hidden><h2>Settings</h2>
+<h3>Light</h3><div class="chips" role="group" aria-label="Light"><button id="l-day">Day</button><button id="l-night">Night</button><button id="l-clock">Follow the clock</button></div>
+<label>Alert sounds<input type="range" id="vAlerts" min="0" max="100" step="5"></label><label>Music<input type="range" id="vMusic" min="0" max="100" step="5"></label>
+<div class="chips"><button id="bNotify" aria-pressed="false">Desktop notifications</button></div><div id="phoneRow" hidden><h3>Phone</h3><p id="phoneHint">To open the office on your phone, sign in to Tailscale on both, then run: npm run phone</p><div class="chips"><button id="bPhone" hidden>Show phone link</button></div><div id="phoneCode" hidden><canvas id="phoneQr" role="img" aria-label="QR code with the phone link"></canvas><p>Scan it with your phone. Anyone with this link and access to your Tailscale network can answer requests and start agents.</p><div class="chips"><button id="bCopy">Copy link</button></div></div></div><div id="hooksRow" class="chips" hidden><button id="bHooks">Remove hooks</button></div></section>
+<div id="tools"><button id="bEdit">Edit office</button><button id="bNew">New agent</button><button id="bHistory">History</button><button id="bFollow" aria-pressed="false">Follow</button><button id="bReset">Reset view</button><button id="bSettings" aria-expanded="false" aria-controls="settings">Settings</button></div>
+<noscript>This page needs JavaScript.</noscript>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script type="module" src="app.js"></script>
+</body></html>

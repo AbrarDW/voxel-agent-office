@@ -1,0 +1,23 @@
+{
+  "name": "voxel-agent-office",
+  "displayName": "Voxel Agent Office",
+  "description": "Watch your Claude Code agents work, in a tab next to your code",
+  "version": "0.1.0",
+  "publisher": "local",
+  "private": true,
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "extensionKind": ["ui"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "agentOffice.open", "title": "Open", "category": "Agent Office" },
+      { "command": "agentOffice.connect", "title": "Connect with private link", "category": "Agent Office" }
+    ],
+    "configuration": { "title": "Agent Office", "properties": {
+      "agentOffice.port": { "type": "number", "default": 4180, "minimum": 1, "maximum": 65535, "description": "Port the office runs on" },
+      "agentOffice.statusBar": { "type": "boolean", "default": true, "description": "Show working agents in the status bar" }
+    } }
+  }
+}
