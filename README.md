@@ -28,3 +28,7 @@ Open the full link it prints, and keep it to yourself: it lets you answer permis
 The server listens on this computer only, and prompts and code stay on it. The page loads Three.js from jsDelivr and a font from Google Fonts. Agents you start use their own model provider as usual.
 
 See [PLAN.md](PLAN.md) for the features, how they work and their limits.
+
+## License
+
+[MIT](LICENSE)

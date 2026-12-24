@@ -2,6 +2,7 @@
   "name": "voxel-agent-office",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Watch your Claude Code agents work in a voxel office",
   "type": "module",
   "engines": { "node": ">=20" },
